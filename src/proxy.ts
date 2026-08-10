@@ -56,7 +56,6 @@ export async function proxy(request: NextRequest) {
         }
     }
     if (pathname.startsWith('/admin/VerifitedForm')) {
-        const pathname = request.nextUrl.pathname
         const email = request.nextUrl.searchParams.get('email')
         if (!email) {
             return NextResponse.redirect(new URL('/admin', request.url))
