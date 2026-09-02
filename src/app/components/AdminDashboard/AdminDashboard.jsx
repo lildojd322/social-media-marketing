@@ -81,14 +81,18 @@ const AdminDashboard = () => {
             return !bid.is_archived
         }
         return bid.is_archived
+
     })
+    if (currentBids !== 'normal') {
+        filteredBids.sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime());
+    }
 
 
     return (
 
         <div>
-            {loading ? <BidsLoading /> : <div style={{display: 'flex',  alignItems: 'center'}} className={styles.dashboardContainer}>
-                <nav  className={styles.navigation}>
+            {loading ? <BidsLoading /> : <div style={{ display: 'flex', alignItems: 'center' }} className={styles.dashboardContainer}>
+                <nav className={styles.navigation}>
                     <div onClick={changeBidsState}
                         className={`${styles.navLink} ${currentBids === 'normal' && styles.activeLink}`}
 
@@ -105,7 +109,7 @@ const AdminDashboard = () => {
                 </nav>
 
                 <h2 className={styles.title}>Richieste non elaborate: {bidsCount}</h2>
-                <ul   className={styles.requestList}>
+                <ul className={styles.requestList}>
                     {filteredBids && filteredBids.length > 0 ? filteredBids.map((bid) => {
                         return <li key={bid.id} className={`${styles.requestCard} ${bid.is_archived && styles.archivedCard}`}>
                             <div className={styles.requestHeader}>
