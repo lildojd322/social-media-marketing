@@ -13,7 +13,7 @@ async function handleRateLimit(request: NextRequest) {
         request.headers.get('x-real-ip') ||
         '127.0.0.1'
 
-    const redisKey = `ratelimit:${ip}`
+    const redisKey = `pr2:ratelimit:${ip}`
     try {
         const currentRequests = await redis.incr(redisKey)
         if (currentRequests === 1) {
