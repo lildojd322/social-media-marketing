@@ -71,8 +71,8 @@ const Footer = () => {
                     © 2024 depden. Tutti i diritti riservati
                 </div>
                 <div className={styles.linksToMedia}>
-                    <a href="https://t.me/ytskii1">Telegram</a>
-                    <a href="https://www.instagram.com/depdenagency/">Instagram</a>
+                  {/*   <a target="_blank" href="https://t.me/ytskii1">Telegram</a> */}
+                    <a target="_blank" href="https://www.instagram.com/depdenagency/">Instagram</a>
                 </div>
 
             </footer>
