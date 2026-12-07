@@ -19,6 +19,8 @@ const ContactForm = () => {
     const handleSubmit = async (event) => {
         event.preventDefault()
         setShowToast(false)
+
+
         const formElement = event.currentTarget
         const formData = new FormData(formElement)
         const data = Object.fromEntries(formData.entries())
@@ -75,12 +77,29 @@ const ContactForm = () => {
                 <input className={styles.nameInput} id="name" name="name" type="text" placeholder="Nome" />
                 <input className={styles.emailInput} id="email" name="email" type="email" placeholder="Email" />
                 <input className={styles.messageInput} id="message" name="message" type="text" placeholder="Messaggio" />
-                <SubmitButton style={{ width: 'clamp(280px, 49.63vw, 953px)' }} isSubmitting={isSubmitting}>Invia </SubmitButton>
+
+                <label className={styles.privacyLabel}>
+                    <input
+                        type="checkbox"
+                        name="privacyConsent"
+                    />
+                    <span>
+                        Ho letto e accetto la{' '}
+                        <a href="https://www.iubenda.com/privacy-policy/41209327" target="_blank" rel="noopener noreferrer">
+                            Privacy Policy
+                        </a>{' '}
+                        e acconsento al trattamento dei miei dati personali per essere ricontattato.
+                    </span>
+                </label>
+
+                <SubmitButton style={{ width: 'clamp(280px, 49.63vw, 953px)' }} isSubmitting={isSubmitting}>
+                    Invia
+                </SubmitButton>
+
                 <p className={`${styles.error} ${isError && showToast ? styles.visible : ''}`}>
                     {message}
                 </p>
             </form>
-
 
             <Toast
                 isOpen={showToast && !isError}
@@ -88,11 +107,9 @@ const ContactForm = () => {
                 message={message}
                 onClose={() => setShowToast(false)}
             />
-
-
-
         </div>
     )
+
 }
 
 export default ContactForm

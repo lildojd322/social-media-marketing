@@ -7,7 +7,6 @@
     justify-content: center;
     padding: 10px;
 
-
     .error {
         margin-top: 15px;
         color: rgb(206, 54, 54);
@@ -29,7 +28,7 @@
         flex-direction: column;
         gap: 32px;
 
-        input {
+        input:not([type="checkbox"]) {
             width: clamp(280px, 49.63vw, 953px);
             height: 72px;
             outline: none;
@@ -48,13 +47,59 @@
             }
         }
 
-       
+        .privacyLabel {
+            width: clamp(280px, 49.63vw, 953px);
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            cursor: pointer;
+            font-size: 14px;
+            line-height: 1.4;
+            color: #696969;
+            text-align: left;
+            padding-inline: 4px;
+
+            input[type="checkbox"] {
+                appearance: none;
+                -webkit-appearance: none;
+                flex-shrink: 0;
+                width: 18px;
+                height: 18px;
+                margin-top: 2px;
+                border: 1px solid var(--informative-gray-text);
+                border-radius: 3px;
+                background-color: transparent;
+                cursor: pointer;
+                position: relative;
+                transition: background-color 0.2s ease, border-color 0.2s ease;
+
+                &:checked {
+                    background-color: #164e36; // тёмно-зелёный в тон кнопки Invia
+                    border-color: #164e36;
+
+                    &::after {
+                        content: '';
+                        position: absolute;
+                        left: 5px;
+                        top: 2px;
+                        width: 5px;
+                        height: 9px;
+                        border: solid #ffffff;
+                        border-width: 0 2px 2px 0;
+                        transform: rotate(45deg);
+                    }
+                }
+            }
+
+            a {
+                color: var(--foreground);
+                text-decoration: underline;
+                transition: opacity 0.2s ease;
+
+                &:hover {
+                    opacity: 0.7;
+                }
+            }
+        }
     }
-
-}
-
-
-.privacyText {
-    color: #696969;
-    font-size: 14px;
 }
